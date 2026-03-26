@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>张皓宸 · 市级优秀学生竞选</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #FF6B35;
+  --yellow: #FFC900;
+  --red: #E82E3E;
+  --dark: #1A1A2E;
+  --white: #FFFFFF;
+  --light: #FFF4E8;
+  --teal: #00B8A6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Noto Sans SC', sans-serif; background: var(--dark); overflow: hidden; }
+
+.slides-wrapper {
+  position: fixed;
+  width: 1280px; height: 720px;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+}
+
+/* NAV DOTS */
+.slide-dots {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 10px; z-index: 100;
+}
+.dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer; border: none; transition: all 0.3s; padding: 0;
+}
+.dot.active { background: var(--yellow); transform: scale(1.5); }
+
+/* SLIDE 1 - COVER */
+#s1 { background: var(--orange); }
+.s1-left {
+  position: absolute; left: 0; top: 0; width: 58%; height: 100%;
+  background: var(--orange);
+  display: flex; flex-direction: column; justify-content: center; padding: 0 80px;
+}
+.s1-right {
+  position: absolute; right: 0; top: 0; width: 42%; height: 100%;
+}
+.s1-right img { width: 100%; height: 100%; object-fit: cover; }
+.s1-label {
+  display: inline-block;
+  background: var(--white); color: var(--orange);
+  padding: 8px 20px; border-radius: 20px;
+  font-size: 13px; font-weight: 700; margin-bottom: 24px;
+}
+.s1-title { font-size: 52px; font-weight: 900; color: var(--white); line-height: 1.2; margin-bottom: 16px; }
+.s1-subtitle { font-size: 22px; color: rgba(255,255,255,0.85); margin-bottom: 40px; }
+.s1-name-box {
+  background: var(--dark); padding: 20px 36px; display: inline-block; margin-bottom: 24px;
+}
+.s1-name { font-size: 72px; font-weight: 900; color: var(--yellow); letter-spacing: -2px; }
+.s1-tag {
+  display: inline-block; background: var(--white); color: var(--orange);
+  padding: 8px 20px; border-radius: 20px; font-size: 14px; font-weight: 700; margin-right: 12px;
+}
+.s1-right-text {
+  position: absolute; bottom: 40px; right: 0; width: 42%;
+  text-align: center; font-size: 16px; color: rgba(255,255,255,0.7);
+}
+.s1-badge {
+  position: absolute; left: 0; top: 0; width: 8px; height: 100%;
+  background: var(--white);
+}
+
+/* SLIDE 2 - INTRO */
+#s2 { background: var(--light); }
+.s2-header {
+  position: absolute; top: 0; left: 0; right: 0;
+  background: var(--orange); height: 80px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 60px;
+}
+.s2-header h2 { color: var(--white); font-size: 30px; font-weight: 700; }
+.s2-header span { color: var(--dark); font-size: 24px; font-weight: 900; }
+.s2-header::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 4px;
+  background: var(--yellow);
+}
+.s2-grid {
+  position: absolute; top: 100px; left: 40px;
+  display: grid; grid-template-columns: repeat(3, 200px); gap: 20px;
+}
+.s2-card {
+  padding: 20px 24px; border-radius: 16px; color: var(--white);
+  min-height: 100px; display: flex; flex-direction: column; justify-content: center;
+}
+.s2-card .card-label { font-size: 12px; opacity: 0.8; margin-bottom: 6px; }
+.s2-card .card-val { font-size: 26px; font-weight: 700; }
+.s2-photo {
+  position: absolute; right: 40px; top: 100px;
+  width: 280px; height: 360px; border-radius: 20px; overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+}
+.s2-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* SLIDE 3 - ACADEMICS */
+#s3 { background: var(--light); }
+.s3-header {
+  position: absolute; top: 0; left: 0; right: 0;
+  background: var(--red); height: 80px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 60px;
+}
+.s3-header h2 { color: var(--white); font-size: 30px; font-weight: 700; }
+.s3-header span { color: var(--dark); font-size: 24px; font-weight: 900; }
+.s3-header::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 4px;
+  background: var(--yellow);
+}
+.s3-main-card {
+  position: absolute; top: 100px; left: 40px;
+  background: var(--orange); border-radius: 20px;
+  padding: 32px 48px; width: 680px;
+}
+.s3-main-card h3 { color: var(--white); font-size: 28px; font-weight: 700; margin-bottom: 16px; }
+.s3-main-card p { color: rgba(255,255,255,0.9); font-size: 16px; line-height: 1.8; }
+.s3-tags {
+  position: absolute; top: 360px; left: 40px;
+  display: flex; gap: 20px;
+}
+.s3-tag {
+  background: var(--yellow); border-radius: 16px;
+  padding: 16px 28px; text-align: center; min-width: 140px;
+}
+.s3-tag .tag-icon { font-size: 32px; margin-bottom: 6px; }
+.s3-tag .tag-text { font-size: 14px; font-weight: 700; color: var(--dark); }
+
+/* SLIDE 4 - AWARDS */
+#s4 { background: var(--light); }
+.s4-header {
+  position: absolute; top: 0; left: 0; right: 0;
+  background: var(--teal); height: 80px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 60px;
+}
+.s4-header h2 { color: var(--white); font-size: 30px; font-weight: 700; }
+.s4-header span { color: var(--yellow); font-size: 24px; font-weight: 900; }
+.s4-header::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 4px;
+  background: var(--yellow);
+}
+.s4-main {
+  position: absolute; top: 100px; left: 40px;
+  background: var(--teal); border-radius: 20px;
+  padding: 32px 48px; width: 680px;
+}
+.s4-subtitle { color: rgba(255,255,255,0.8); font-size: 16px; margin-bottom: 10px; }
+.s4-title { color: var(--yellow); font-size: 38px; font-weight: 900; line-height: 1.2; margin-bottom: 20px; }
+.s4-years { display: flex; gap: 16px; }
+.s4-year {
+  background: var(--yellow); border-radius: 12px;
+  padding: 10px 24px; font-size: 16px; font-weight: 700; color: var(--dark);
+}
+.s4-note {
+  margin-top: 16px; background: rgba(255,255,255,0.15); border-radius: 12px;
+  padding: 12px 20px; font-size: 14px; color: var(--white);
+}
+.s4-photo {
+  position: absolute; right: 40px; top: 100px;
+  width: 340px; height: 300px; border-radius: 20px; overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+}
+.s4-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* SLIDE 5 - TALENT + VOTE */
+#s5 { background: var(--orange); }
+.s5-left {
+  position: absolute; left: 0; top: 0; width: 55%; height: 100%;
+  background: var(--red);
+  display: flex; flex-direction: column; justify-content: center; padding: 60px;
+}
+.s5-right {
+  position: absolute; right: 0; top: 0; width: 45%; height: 100%;
+  background: var(--yellow);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px;
+}
+.s5-header {
+  font-size: 26px; font-weight: 700; color: var(--white); margin-bottom: 32px;
+}
+.s5-item {
+  background: rgba(255,255,255,0.15); border-radius: 16px;
+  padding: 18px 24px; margin-bottom: 14px; display: flex; align-items: center; gap: 16px;
+}
+.s5-item-icon { font-size: 28px; }
+.s5-item-text { color: var(--white); font-size: 15px; line-height: 1.5; }
+.s5-vote-title {
+  font-size: 28px; font-weight: 900; color: var(--dark); margin-bottom: 24px;
+}
+.s5-reason { font-size: 14px; color: var(--dark); line-height: 2; margin-bottom: 24px; }
+.s5-cta {
+  background: var(--dark); color: var(--yellow);
+  padding: 18px 36px; border-radius: 16px;
+  font-size: 20px; font-weight: 900; text-align: center; margin-bottom: 14px;
+}
+.s5-thanks { font-size: 13px; color: rgba(0,0,0,0.5); }
+
+/* Animations */
+.gsap-hidden { opacity: 0; transform: translateY(30px); }
+</style>
+</head>
+<body>
+
+<div class="slides-wrapper">
+
+<!-- SLIDE 1 -->
+<div class="slide" id="s1">
+  <div class="s1-badge"></div>
+  <div class="s1-left">
+    <div class="s1-label">🏫 华星学校 · 初三五班</div>
+    <div class="s1-title">市级优秀学生<br>竞选演讲</div>
+    <div class="s1-name-box">
+      <div class="s1-name">张皓宸</div>
+    </div>
+    <div>
+      <span class="s1-tag">⚡ 劳动委员</span>
+    </div>
+  </div>
+  <div class="s1-right">
+    <img src="03_玉龙雪山_石碑4680m.jpg" alt="">
+    <div class="s1-right-text">🌍 热爱探索 · 勇敢前行</div>
+  </div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="s2">
+  <div class="s2-header">
+    <h2>✨ 认识我</h2>
+    <span>01</span>
+  </div>
+  <div class="s2-grid">
+    <div class="s2-card" style="background:#FF6B35">
+      <div class="card-label">姓名</div>
+      <div class="card-val">张皓宸</div>
+    </div>
+    <div class="s2-card" style="background:#E82E3E">
+      <div class="card-label">年龄</div>
+      <div class="card-val">15 岁</div>
+    </div>
+    <div class="s2-card" style="background:#00B8A6">
+      <div class="card-label">学校</div>
+      <div class="card-val">华星学校</div>
+    </div>
+    <div class="s2-card" style="background:#FF6B35">
+      <div class="card-label">班级</div>
+      <div class="card-val">初三五班</div>
+    </div>
+    <div class="s2-card" style="background:#E82E3E">
+      <div class="card-label">职务</div>
+      <div class="card-val">劳动委员</div>
+    </div>
+    <div class="s2-card" style="background:#00B8A6">
+      <div class="card-label">爱好</div>
+      <div class="card-val">乒乓球</div>
+    </div>
+  </div>
+  <div class="s2-photo">
+    <img src="02_黄山光明顶_人物打卡.jpg" alt="">
+  </div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="s3">
+  <div class="s3-header">
+    <h2>📚 学业成绩优异</h2>
+    <span>02</span>
+  </div>
+  <div class="s3-main-card">
+    <h3>成绩优异 · 稳居前列</h3>
+    <p>课堂专注听讲，作业高质量完成<br>认真刻苦的学习态度，让成绩始终保持在班级前列</p>
+  </div>
+  <div class="s3-tags">
+    <div class="s3-tag">
+      <div class="tag-icon">💯</div>
+      <div class="tag-text">课堂专注</div>
+    </div>
+    <div class="s3-tag">
+      <div class="tag-icon">📝</div>
+      <div class="tag-text">作业优秀</div>
+    </div>
+    <div class="s3-tag">
+      <div class="tag-icon">🏆</div>
+      <div class="tag-text">成绩优异</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" id="s4">
+  <div class="s4-header">
+    <h2>🏆 荣誉奖项</h2>
+    <span>03</span>
+  </div>
+  <div class="s4-main">
+    <div class="s4-subtitle">连续两年荣获</div>
+    <div class="s4-title">天津市区级<br>优秀学生</div>
+    <div class="s4-years">
+      <div class="s4-year">🏆 2024 年度</div>
+      <div class="s4-year">🏆 2025 年度</div>
+    </div>
+    <div class="s4-note">担任班级劳动委员，认真负责班级日常劳动组织工作</div>
+  </div>
+  <div class="s4-photo">
+    <img src="04_玉龙雪山_护栏4680m.jpg" alt="">
+  </div>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide" id="s5">
+  <div class="s5-left">
+    <div class="s5-header">🏓 个人特长 & 展望</div>
+    <div class="s5-item">
+      <div class="s5-item-icon">🏓</div>
+      <div class="s5-item-text">热爱乒乓球运动<br>锻炼身体 · 磨练意志 · 培养团队协作精神</div>
+    </div>
+    <div class="s5-item" style="background:rgba(255,255,255,0.1)">
+      <div class="s5-item-icon">✅</div>
+      <div class="s5-item-text">学习成绩优异</div>
+    </div>
+    <div class="s5-item" style="background:rgba(255,255,255,0.1)">
+      <div class="s5-item-icon">✅</div>
+      <div class="s5-item-text">热爱体育运动</div>
+    </div>
+    <div class="s5-item" style="background:rgba(255,255,255,0.1)">
+      <div class="s5-item-icon">✅</div>
+      <div class="s5-item-text">认真负责劳动委员工作</div>
+    </div>
+    <div class="s5-item" style="background:rgba(255,255,255,0.1)">
+      <div class="s5-item-icon">✅</div>
+      <div class="s5-item-text">连续两年区级优秀学生</div>
+    </div>
+  </div>
+  <div class="s5-right">
+    <div class="s5-vote-title">为什么选我？</div>
+    <div class="s5-reason">
+      ★ 学习认真，成绩优异<br>
+      ★ 热爱运动，全面发展<br>
+      ★ 认真负责，服务班级<br>
+      ★ 连续两年区级优秀学生
+    </div>
+    <div class="s5-cta">⚡ 请为张皓宸投出宝贵一票！</div>
+    <div class="s5-thanks">感谢您的支持！</div>
+  </div>
+</div>
+
+</div>
+
+<!-- Navigation dots -->
+<nav class="slide-dots" id="dots" aria-label="幻灯片导航"></nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+// === VIEWPORT SCALING ===
+const SLIDE_W = 1280, SLIDE_H = 720;
+const wrapper = document.querySelector('.slides-wrapper');
+function scaleToViewport() {
+  const sx = window.innerWidth / SLIDE_W;
+  const sy = window.innerHeight / SLIDE_H;
+  const s = Math.min(sx, sy);
+  wrapper.style.transform = `scale(${s})`;
+  wrapper.style.transformOrigin = '0 0';
+  wrapper.style.left = (window.innerWidth - SLIDE_W * s) / 2 + 'px';
+  wrapper.style.top = (window.innerHeight - SLIDE_H * s) / 2 + 'px';
+}
+window.addEventListener('resize', scaleToViewport);
+document.addEventListener('fullscreenchange', scaleToViewport);
+scaleToViewport();
+
+// === SLIDES ===
+const slides = document.querySelectorAll('.slide');
+const total = slides.length;
+let current = 0;
+
+function buildDots() {
+  const nav = document.getElementById('dots');
+  slides.forEach((_, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'dot' + (i === 0 ? ' active' : '');
+    btn.setAttribute('aria-label', `第 ${i+1} 页`);
+    btn.onclick = () => goTo(i);
+    nav.appendChild(btn);
+  });
+}
+
+function goTo(index) {
+  if (index < 0 || index >= total) return;
+  slides[current].style.display = 'none';
+  current = index;
+  slides[current].style.display = 'block';
+  animateSlide(current);
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+}
+
+function animateSlide(idx) {
+  // Reset and animate elements
+  const els = slides[idx].querySelectorAll('.gsap-hidden, h1, h2, h3, p, .s2-card, .s3-tag, .s4-year, .s5-item');
+  gsap.fromTo(slides[idx].querySelectorAll('h2, .s1-name, .s1-title, .s1-label, .s1-tag, .s3-main-card h3, .s4-title, .s5-cta'),
+    { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: 'power2.out' });
+  gsap.fromTo(slides[idx].querySelectorAll('.s2-card, .s3-tag, .s5-item'),
+    { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out' });
+}
+
+// Init
+slides.forEach((s, i) => { if (i !== 0) s.style.display = 'none'; });
+buildDots();
+animateSlide(0);
+
+function nextSlide() { goTo(current + 1); }
+function prevSlide() { goTo(current - 1); }
+
+// Keyboard
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+});
+// Click
+document.addEventListener('click', e => {
+  if (e.target.closest('button, a, nav')) return;
+  e.clientX > window.innerWidth / 2 ? nextSlide() : prevSlide();
+});
+// Touch
+let tx = 0;
+document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  const dx = tx - e.changedTouches[0].clientX;
+  if (Math.abs(dx) > 50) dx > 0 ? nextSlide() : prevSlide();
+});
+// Wheel
+let wheelCooldown = false;
+document.addEventListener('wheel', e => {
+  if (wheelCooldown) return;
+  wheelCooldown = true; setTimeout(() => wheelCooldown = false, 800);
+  e.deltaY > 0 ? nextSlide() : prevSlide();
+}, { passive: true });
+</script>
+</body>
+</html>
